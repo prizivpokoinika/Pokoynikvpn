@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Покойник VPN — доступ к сети</title>
+    <!-- Яндекс.Реклама (РСЯ) -->
+    <script async src="https://yandex.ru/ads/system/context.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b0e;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px 16px;
+            color: #e8e8ec;
+            line-height: 1.5;
+        }
+
+        /* карточка-обёртка */
+        .vpn-container {
+            max-width: 720px;
+            width: 100%;
+            background: #14141a;
+            border-radius: 48px;
+            padding: 32px 28px 28px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px #2b2b33 inset;
+            transition: box-shadow 0.2s;
+        }
+
+        /* шапка */
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid #2a2a32;
+            padding-bottom: 22px;
+            margin-bottom: 18px;
+        }
+
+        .brand h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #f0f0f5 0%, #b8b8c8 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 8px rgba(80, 80, 120, 0.2);
+        }
+
+        .brand .sub {
+            font-size: 1rem;
+            letter-spacing: 2.5px;
+            color: #9a9aaa;
+            background: #20202a;
+            padding: 6px 20px;
+            border-radius: 40px;
+            border: 1px solid #32323e;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        /* цена */
+        .price-tag {
+            background: #0e0e14;
+            border-radius: 80px;
+            padding: 10px 28px;
+            border: 1px solid #3a3a48;
+            display: inline-block;
+            margin: 12px 0 4px;
+        }
+
+        .price-tag .rub {
+            font-size: 3.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .price-tag .cur {
+            font-size: 1.8rem;
+            color: #9a9aaa;
+            margin-left: 4px;
+        }
+
+        /* сетка с плюсами */
+        .grid-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 28px 0 24px;
+        }
+
+        .feature-card {
+            background: #1c1c24;
+            border-radius: 24px;
+            padding: 18px 12px 14px;
+            border: 1px solid #2a2a34;
+            transition: 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .feature-card:hover {
+            border-color: #4e4e62;
+            background: #20202a;
+        }
+
+        .feature-card .emoji-big {
+            font-size: 2rem;
+            margin-bottom: 6px;
+            display: block;
+            line-height: 1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #d6d6e0;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #a8a8b8;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+
+        /* кнопки купить */
+        .buy-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 22px 0 18px;
+        }
+
+        .buy-btn {
+            display: block;
+            background: #2b2b38;
+            border: 2px solid #4a4a5e;
+            border-radius: 60px;
+            padding: 18px 18px;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #f2f2f8;
+            text-decoration: none;
+            transition: 0.12s ease;
+            box-shadow: 0 6px 0 #0a0a0e;
+        }
+
+        .buy-btn:hover {
+            background: #3a3a4c;
+            border-color: #6a6a82;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #0a0a0e;
+        }
+
+        .buy-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #0a0a0e;
+        }
+
+        /* рекламный блок */
+        .ad-wrapper {
+            background: #111118;
+            border-radius: 28px;
+            padding: 12px 10px 8px;
+            margin: 16px 0 12px;
+            border: 1px solid #2a2a34;
+        }
+
+        .ad-wrapper .yandex-ads {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6a6a7a;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* бот-метка */
+        .bot-tag {
+            text-align: center;
+            margin: 12px 0 4px;
+            font-size: 0.9rem;
+            color: #6e6e82;
+            border-top: 1px solid #24242e;
+            padding-top: 20px;
+        }
+
+        .bot-tag span {
+            background: #1a1a24;
+            padding: 5px 18px;
+            border-radius: 50px;
+            border: 1px solid #33333f;
+            color: #b0b0c4;
+        }
+
+        /* маленькая доп. инфа */
+        .footnote {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            color: #4a4a5a;
+            margin-top: 18px;
+            letter-spacing: 0.3px;
+        }
+
+        .footnote span {
+            background: #181820;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #282832;
+        }
+
+        /* адаптив */
+        @media (max-width: 520px) {
+            .vpn-container {
+                padding: 20px 16px;
+                border-radius: 32px;
+            }
+            .brand h1 {
+                font-size: 2.6rem;
+                letter-spacing: 3px;
+            }
+            .grid-features {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .feature-card {
+                padding: 14px 10px;
+            }
+            .price-tag .rub {
+                font-size: 2.8rem;
+            }
+            .buy-btn {
+                font-size: 1.4rem;
+                padding: 16px 12px;
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .grid-features {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .brand h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="vpn-container">
+
+    <!-- шапка -->
+    <div class="brand">
+        <h1>Покойник VPN</h1>
+        <div class="sub">твой доступ к сети</div>
+        <div class="price-tag">
+            <span class="rub">10</span><span class="cur">₽</span>
+        </div>
+        <div style="margin-top: 6px; font-size: 0.9rem; color: #9a9aaa;">навсегда · без ограничений</div>
+    </div>
+
+    <!-- Кнопка КУПИТЬ — верх -->
+    <a href="https://t.me/pokoynikvpnbot" target="_blank" class="buy-btn" style="margin-bottom: 6px;">Купить</a>
+
+    <!-- Сетка преимуществ (маленькие окошки) -->
+    <div class="grid-features">
+        <div class="feature-card">
+            <span class="emoji-big">🔒</span>
+            <h3>Полная анонимность</h3>
+            <p>IP-адрес скрыт, логи не хранятся. Твои данные под защитой.</p>
+        </div>
+        <div class="feature-card">
+            <span class="emoji-big">⚡</span>
+            <h3>Молниеносная скорость</h3>
+            <p>Высокая пропускная способность — для стримов, игр и загрузок.</p>
+        </div>
+        <div class="feature-card">
+            <span class="emoji-big">🌍</span>
+            <h3>Доступ к контенту</h3>
+            <p>Обходи блокировки. Открывай любые сайты и сервисы.</p>
+        </div>
+        <div class="feature-card">
+            <span class="emoji-big">🛡️</span>
+            <h3>Безлимитный трафик</h3>
+            <p>Никаких лимитов и ограничений по объёму данных.</p>
+        </div>
+        <div class="feature-card">
+            <span class="emoji-big">📱</span>
+            <h3>Все устройства</h3>
+            <p>Работает на Windows, macOS, Android, iOS и Linux.</p>
+        </div>
+        <div class="feature-card">
+            <span class="emoji-big">💎</span>
+            <h3>Цена — 10 рублей</h3>
+            <p>Один платёж — и доступ навсегда. Без скрытых подписок.</p>
+        </div>
+    </div>
+
+    <!-- Кнопка КУПИТЬ — низ -->
+    <a href="https://t.me/pokoynikvpnbot" target="_blank" class="buy-btn" style="margin-top: 4px;">Купить</a>
+
+    <!-- Реклама Яндекс (РСЯ) -->
+    <div class="ad-wrapper">
+        <div class="yandex-ads" id="yandex_ads_placeholder">
+            <!-- Яндекс.РСЯ -->
+            <div id="yandex_rtb_R-A-XXXXXX-1"></div>
+            <script>
+                window.yaContextCb = window.yaContextCb || [];
+                window.yaContextCb.push(() => {
+                    Ya.Context.AdvManager.render({
+                        renderTo: 'yandex_rtb_R-A-XXXXXX-1',
+                        blockId: 'R-A-XXXXXX-1'
+                    })
+                })
+            </script>
+            <!-- Замена, если блок не загрузится — просто надпись (для демонстрации) -->
+            <div style="font-size: 0.7rem; color: #5a5a6a; padding: 8px 0; letter-spacing: 1px; text-align: center;">
+                <span style="background: #1e1e28; padding: 2px 14px; border-radius: 30px;">Реклама · Яндекс</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- метка бота -->
+    <div class="bot-tag">
+        <span>@pokoynikvpnbot</span>
+    </div>
+
+    <!-- маленький футер (без лишнего текста) -->
+    <div class="footnote">
+        <span>доступ 24/7</span>
+        <span>🔐 шифрование</span>
+        <span>🚀 без логов</span>
+    </div>
+
+</div>
+
+<!-- дополнительный скрипт для подстраховки яндекс-рекламы (если не отработает) -->
+<script>
+    (function() {
+        // если яндекс-реклама не прогрузилась — оставляем плейсхолдер
+        const checkAd = setInterval(() => {
+            const adContainer = document.getElementById('yandex_rtb_R-A-XXXXXX-1');
+            if (adContainer && adContainer.innerHTML.trim().length > 0) {
+                clearInterval(checkAd);
+            } else {
+                // ничего не делаем, просто держим заглушку
+            }
+        }, 2000);
+        setTimeout(() => clearInterval(checkAd), 8000);
+    })();
+</script>
+
+</body>
+</html>
